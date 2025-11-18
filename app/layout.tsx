@@ -1,16 +1,12 @@
+"use client";
 import '@/app/globals.css';
-import { EyeIcon } from 'lucide-react';
+import { EyeIcon, Menu, X } from 'lucide-react';
 import { Inter } from 'next/font/google';
 import Link from 'next/link';
+import { useState } from 'react';
 
 // Load the Inter font for a modern, clean look
 const inter = Inter({ subsets: ['latin'] });
-
-// Define Metadata for SEO
-export const metadata = {
-  title: 'Third Eye | Budget Transparency and Civic Watchdog Platform in Nepal',
-  description: 'A civic watchdog platform for project transparency, tender tracking, and corruption reporting in Nepal.',
-};
 
 // Mock AuthProvider component (replace with your actual NextAuth setup)
 const AuthProvider = ({ children }: { children: React.ReactNode }) => {
@@ -20,6 +16,7 @@ const AuthProvider = ({ children }: { children: React.ReactNode }) => {
 
 // Simple global Navbar component
 const GlobalNavbar = () => {
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
   const navItems = [
     { href: '/projects', label: 'The Map (Bikas Ko Naksha)' },
     { href: '/tenders', label: 'Tenders (Bolpatra)' },
@@ -57,12 +54,37 @@ const GlobalNavbar = () => {
               {/* Mock Search Icon */}
               <svg className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" /></svg>
             </button>
-            <button className="text-sm font-medium text-gray-700 hover:text-green-700">
+            <button className="text-sm font-medium text-gray-700 hover:text-green-700 hidden sm:block">
               EN / NP
+            </button>
+          </div>
+          {/* Hamburger Menu */}
+          <div className="sm:hidden flex items-center">
+            <button
+              onClick={() => setIsMenuOpen(!isMenuOpen)}
+              className="p-2 rounded-md text-gray-400 hover:text-gray-500 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500"
+            >
+              {isMenuOpen ? <X /> : <Menu />}
             </button>
           </div>
         </div>
       </div>
+      {/* Mobile Menu */}
+      {isMenuOpen && (
+        <div className="sm:hidden">
+          <div className="px-2 pt-2 pb-3 space-y-1">
+            {navItems.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-green-700 hover:bg-gray-50"
+              >
+                {item.label}
+              </Link>
+            ))}
+          </div>
+        </div>
+      )}
     </nav>
   );
 };

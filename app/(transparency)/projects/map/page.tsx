@@ -1,9 +1,10 @@
 "use client";
 import React from 'react';
-import { LocateFixed, MapPinned, DollarSign } from 'lucide-react';
-import { MapContainer } from 'react-leaflet';
 import { MapContainerProps , TileLayerProps, MarkerProps, PopupProps} from 'react-leaflet';
-import { TileLayer, Marker, Popup } from 'react-leaflet';
+import { LocateFixed, MapPinned, DollarSign } from 'lucide-react';
+// import { MapContainer } from 'react-leaflet';
+// import { TileLayer, Marker, Popup } from 'react-leaflet';
+import dynamic from 'next/dynamic';
 
 
 // --- Types & Sample Data ---
@@ -118,8 +119,17 @@ const MoneyFormatter = ({ amount }: { amount: number }) => {
  * to show the correct structure and then display a static mock.
  */
 
-const MapComponent = () => {
-    return (
+// const MapComponent = () => {
+    
+// };
+
+// --- Main Page Component ---
+
+export default function MapPage() {
+    // In a real Next.js app, this dynamic import would handle the client-side rendering.
+    const DynamicMap = dynamic(async() => {
+        const { MapContainer, TileLayer, Marker, Popup } = await import('react-leaflet');
+        return ()=>(
         <div className="w-full h-[80vh] rounded-xl shadow-2xl overflow-hidden bg-gray-200 flex items-center justify-center relative">
             <div className="absolute inset-0 z-0" id="leaflet-map-container">
                 {/* * In a live environment, this is where the Leaflet map would be mounted. 
@@ -127,7 +137,7 @@ const MapComponent = () => {
                   * If this were a real environment, they would be imported from 'react-leaflet'.
                   */}
                 
-                <MapContainer center={NEPAL_CENTER as [number, number]} zoom={INITIAL_ZOOM} scrollWheelZoom={true} style={{ height: '100%', width: '100%' } as React.CSSProperties}>
+                <MapContainer {...({ center: NEPAL_CENTER as [number, number], zoom: INITIAL_ZOOM, scrollWheelZoom: true, style: { height: '100%', width: '100%' } as React.CSSProperties } as any)}>
                     
                     <TileLayer
                         {...({
@@ -177,13 +187,7 @@ const MapComponent = () => {
             </div> */}
         </div>
     );
-};
-
-// --- Main Page Component ---
-
-export default function MapPage() {
-    // In a real Next.js app, this dynamic import would handle the client-side rendering.
-    // const DynamicMap = dynamic(() => Promise.resolve(MapComponent), { ssr: false });
+    }, { ssr: false });
 
     return (
         <div className="min-h-screen py-10 bg-gray-50">
@@ -206,7 +210,7 @@ export default function MapPage() {
                 </header>
 
                 {/* Map Integration (Placeholder is displayed due to single-file environment limitations) */}
-                <MapComponent />
+                <DynamicMap />
 
                 {/* Map Legend */}
                 <div className="mt-6 p-4 bg-white rounded-xl shadow border border-gray-200">

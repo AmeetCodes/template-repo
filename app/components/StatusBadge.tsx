@@ -3,7 +3,7 @@ import React from 'react';
 // Define the available status types
 type Status = 'Active' | 'Stalled' | 'Completed' | 'Pending Verification' | 'Under Investigation' | 'Red Flagged';
 
-interface StatusBadgeProps {
+export interface StatusBadgeProps {
   /** The current status of the project or report. */
   status: Status;
 }

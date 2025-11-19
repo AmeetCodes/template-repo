@@ -1,17 +1,29 @@
 "use client";
-import React, { useState } from 'react';
+import { useState } from 'react';
+import Image from 'next/image';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/app/components/ui/card';
-import { Shield, Eye, CheckCircle, XCircle } from 'lucide-react';
-import Link from 'next/link';
+import { Eye, XCircle } from 'lucide-react';
+
+type ReportStatus = 'New' | 'Under Investigation' | 'Resolved' | string;
+
+interface Report {
+    id: string;
+    title: string;
+    user: string;
+    date: string;
+    status: ReportStatus;
+    description: string;
+    photos: string[];
+}
 
 const AdminReportsPage = () => {
-    const [reports, setReports] = useState([
+    const [reports, setReports] = useState<Report[]>([
         { id: 'C-001', title: 'Suspicious Over-budgeting in Road Project', user: 'anonymous', date: '2023-11-20', status: 'New', description: 'The local road construction project seems to be significantly over budget without clear justification. Materials seem substandard.', photos: ['/image.png'] },
         { id: 'C-002', title: 'Delayed construction of school building', user: 'user123', date: '2023-11-19', status: 'Under Investigation', description: 'The construction of the new school building in ward 5 has been delayed by over 6 months. No progress has been made recently.', photos: [] },
         { id: 'C-003', title: 'Request for bribe by government official', user: 'anonymous', date: '2023-11-18', status: 'Resolved', description: 'An official at the land registration office requested a bribe to process my application quickly.', photos: [] },
         { id: 'C-004', title: 'Ghost workers in municipal payroll', user: 'anonymous', date: '2023-11-17', status: 'New', description: 'I suspect there are employees on the municipal payroll who do not exist or do not perform any work.', photos: [] },
     ]);
-    const [selectedReport, setSelectedReport] = useState(null);
+    const [selectedReport, setSelectedReport] = useState<Report | null>(null);
 
     const getStatusBadge = (status: string) => {
         const baseClasses = "px-2.5 py-0.5 rounded-full text-xs font-medium";
@@ -29,9 +41,8 @@ const AdminReportsPage = () => {
 
     const handleStatusChange = (id: string, newStatus: string) => {
         setReports(reports.map(report => report.id === id ? { ...report, status: newStatus } : report));
-        if (selectedReport && selectedReport.id === id) {
-            setSelectedReport(prev => ({ ...prev, status: newStatus }));
-        }
+        // safely update selectedReport only if it matches and is not null
+        setSelectedReport(prev => (prev && prev.id === id ? { ...prev, status: newStatus } : prev));
     };
 
     return (

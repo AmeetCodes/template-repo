@@ -1,6 +1,6 @@
 import React from 'react';
 
-interface MoneyFormatterProps {
+export interface MoneyFormatterProps {
   /** The amount in Nepali Rupees (NPR) as a number. */
   amount: number;
   /** Optional: Currency code prefix (e.g., 'NPR '). Defaults to 'NPR '. */

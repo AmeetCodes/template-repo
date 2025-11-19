@@ -1,20 +1,10 @@
 import Link from 'next/link';
 import React from 'react';
-// NOTE: Replaced 'next/link' with a standard 'a' tag to avoid sandbox import errors.
-// NOTE: Defined helper components (StatusBadge, MoneyFormatter) internally to resolve path alias errors.
+import PROJECTS from './data/projectsData';
+import type { Project, ProjectStatus } from './data/projectsData';
 
 // --- Type Definitions ---
-type ProjectStatus = 'Active' | 'Stalled' | 'Completed' | 'Red Flagged';
-
-interface Project {
-  id: number;
-  title: string;
-  contractor: string;
-  location: string;
-  budget: number; // In NPR
-  progress: number; // Percentage (0-100)
-  status: ProjectStatus;
-}
+// Removed local type definition for ProjectStatus since it's imported now
 
 // --- Helper Component: StatusBadge (Defined internally to fix import error) ---
 
@@ -62,14 +52,7 @@ const MoneyFormatter: React.FC<{ amount: number }> = ({ amount }) => {
 
 
 // --- Mock Data ---
-const MOCK_PROJECTS: Project[] = [
-  { id: 101, title: 'Kathmandu-Terai Fast Track Road', contractor: 'Nepali Army', location: 'Makwanpur, Bagmati Province', budget: 175000000000, progress: 45, status: 'Active' },
-  { id: 102, title: 'Pokhara Regional International Airport', contractor: 'China CAMC Engineering', location: 'Pokhara, Gandaki Province', budget: 22000000000, progress: 100, status: 'Completed' },
-  { id: 103, title: 'Upper Tamakoshi Hydropower Project', contractor: 'Sinohydro Corporation', location: 'Dolakha, Bagmati Province', budget: 41000000000, progress: 99, status: 'Active' },
-  { id: 104, title: 'Dharahara Reconstruction', contractor: 'Raman Construction', location: 'Kathmandu, Bagmati Province', budget: 3500000000, progress: 100, status: 'Completed' },
-  { id: 105, title: 'Bhairahawa Airport Expansion', contractor: 'Northwest Civil Aviation', location: 'Rupandehi, Lumbini Province', budget: 15000000000, progress: 70, status: 'Stalled' },
-  { id: 106, title: 'Melamchi Water Supply Project Phase II', contractor: 'CMC S.p.A. (Re-bid)', location: 'Sindhupalchowk, Bagmati Province', budget: 31000000000, progress: 15, status: 'Red Flagged' },
-];
+const MOCK_PROJECTS: Project[] = [...PROJECTS];
 
 // --- Sub-Component: Project List Item (Molecule) ---
 

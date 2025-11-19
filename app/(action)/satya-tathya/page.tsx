@@ -15,7 +15,7 @@ const MOCK_STATS = [
 // --- Sub-Component: How It Works Step ---
 const HowItWorksStep = ({ icon, title, description }: { icon: React.ReactNode, title: string, description: string }) => (
     <div className="flex">
-        <div className="flex-shrink-0 mr-4">
+        <div className="shrink-0 mr-4">
             <div className="flex items-center justify-center h-12 w-12 rounded-full bg-red-500 text-white">
                 {icon}
             </div>

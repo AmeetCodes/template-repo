@@ -94,7 +94,7 @@ const GlobalFooter = () => {
     return (
         <footer className="bg-gray-800 text-white mt-12 py-8">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-sm">
-                <p>&copy; {new Date().getFullYear()} Hamro Paisa. Connecting official data with ground reality.</p>
+                <p>&copy; {new Date().getFullYear()}ThirdEye. Connecting official data with ground reality.</p>
                 <div className="mt-2 space-x-4">
                     <Link href="/about" className="hover:text-green-400">About Us</Link>
                     <Link href="/dashboard" className="hover:text-green-400">Dashboard</Link>

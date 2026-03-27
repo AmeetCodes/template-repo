@@ -1,0 +1,78 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --background: #fafafa;
+    --foreground: #0f172a;
+    --primary: #0d9488; /* Teal 600 */
+    --primary-foreground: #ffffff;
+    --accent: #e11d48; /* Red 600 */
+    --accent-foreground: #ffffff;
+    --card: #ffffff;
+    --card-foreground: #0f172a;
+    --border: #e2e8f0;
+    --secondary: #dc2626; /* Kept for legacy component compatibility */
+  }
+
+  .dark {
+    --background: #020617;
+    --foreground: #f8fafc;
+    --primary: #14b8a6; /* Teal 500 */
+    --accent: #f43f5e; /* Red 500 */
+    --card: #0f172a;
+    --border: #1e293b;
+  }
+}
+
+@layer utilities {
+  .glass {
+    @apply bg-white/70 backdrop-blur-md border border-white/20 shadow-xl;
+  }
+  .glass-dark {
+    @apply bg-slate-900/70 backdrop-blur-md border border-slate-800/50 shadow-2xl;
+  }
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-teal-500 to-red-500;
+  }
+  .premium-shadow {
+    box-shadow: 0 10px 50px -12px rgba(0, 0, 0, 0.2);
+  }
+}
+
+body {
+  @apply bg-slate-50 text-slate-900 selection:bg-teal-200/50;
+  font-feature-settings: "rlig" 1, "calt" 1;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Legacy Helpers (to avoid breaking existing buttons/links) */
+.nav-link {
+  @apply text-sm font-medium text-slate-600 transition-colors hover:text-teal-600;
+}
+
+.btn-primary {
+  @apply inline-flex items-center justify-center px-4 py-2 bg-slate-900 text-white rounded-xl text-sm font-medium transition-all hover:bg-slate-800;
+}
+
+.btn-danger {
+  @apply inline-flex items-center justify-center px-4 py-2 bg-red-600 text-white rounded-xl text-sm font-medium transition-all hover:bg-red-700 shadow-sm;
+}
